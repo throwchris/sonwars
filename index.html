@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SON WARS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=News+Cycle:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{ --sw-yellow:#feda4a; }
+
+  html, body{
+    margin:0;
+    height:100dvh;
+    background:#000;
+    overflow:hidden;
+    font-family:"News Cycle", Arial, sans-serif;
+    color:var(--sw-yellow);
+  }
+
+ /* Ultra-dense glowing starfield */
+
+/* Refined glowing stars – original style, just more */
+/* Original-style glowing stars — denser */
+.stars{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+
+  background:
+    /* tiny stars (many) */
+    radial-gradient(1px 1px at 3% 8%, rgba(255,255,255,.9), transparent 60%),
+    radial-gradient(1px 1px at 7% 22%, rgba(230,240,255,.9), transparent 60%),
+    radial-gradient(1px 1px at 12% 45%, rgba(255,255,255,.85), transparent 60%),
+    radial-gradient(1px 1px at 18% 70%, rgba(220,235,255,.9), transparent 60%),
+    radial-gradient(1px 1px at 24% 15%, rgba(255,255,255,.9), transparent 60%),
+    radial-gradient(1px 1px at 29% 38%, rgba(230,240,255,.9), transparent 60%),
+    radial-gradient(1px 1px at 33% 82%, rgba(255,255,255,.85), transparent 60%),
+    radial-gradient(1px 1px at 38% 55%, rgba(220,235,255,.9), transparent 60%),
+    radial-gradient(1px 1px at 43% 25%, rgba(255,255,255,.9), transparent 60%),
+    radial-gradient(1px 1px at 48% 72%, rgba(230,240,255,.9), transparent 60%),
+
+    radial-gradient(1px 1px at 53% 12%, rgba(255,255,255,.9), transparent 60%),
+    radial-gradient(1px 1px at 58% 44%, rgba(220,235,255,.9), transparent 60%),
+    radial-gradient(1px 1px at 63% 67%, rgba(255,255,255,.85), transparent 60%),
+    radial-gradient(1px 1px at 68% 30%, rgba(230,240,255,.9), transparent 60%),
+    radial-gradient(1px 1px at 73% 85%, rgba(255,255,255,.9), transparent 60%),
+    radial-gradient(1px 1px at 78% 50%, rgba(220,235,255,.9), transparent 60%),
+    radial-gradient(1px 1px at 83% 18%, rgba(255,255,255,.85), transparent 60%),
+    radial-gradient(1px 1px at 88% 60%, rgba(230,240,255,.9), transparent 60%),
+    radial-gradient(1px 1px at 93% 35%, rgba(255,255,255,.9), transparent 60%),
+    radial-gradient(1px 1px at 97% 78%, rgba(220,235,255,.9), transparent 60%),
+
+    /* small stars */
+    radial-gradient(2px 2px at 10% 55%, rgba(200,225,255,1), transparent 65%),
+    radial-gradient(2px 2px at 22% 28%, rgba(210,235,255,1), transparent 65%),
+    radial-gradient(2px 2px at 35% 12%, rgba(220,245,255,1), transparent 65%),
+    radial-gradient(2px 2px at 48% 40%, rgba(200,225,255,1), transparent 65%),
+    radial-gradient(2px 2px at 62% 75%, rgba(210,235,255,1), transparent 65%),
+    radial-gradient(2px 2px at 76% 22%, rgba(220,245,255,1), transparent 65%),
+    radial-gradient(2px 2px at 90% 48%, rgba(200,225,255,1), transparent 65%),
+
+    /* a few brighter stars */
+    radial-gradient(3px 3px at 18% 18%, rgba(220,245,255,1), transparent 70%),
+    radial-gradient(3px 3px at 42% 62%, rgba(200,235,255,1), transparent 70%),
+    radial-gradient(3px 3px at 66% 33%, rgba(220,245,255,1), transparent 70%),
+    radial-gradient(3px 3px at 82% 8%, rgba(200,235,255,1), transparent 70%),
+
+    /* subtle deep-space glow */
+    radial-gradient(circle at center, rgba(40,70,120,.25), transparent 75%);
+
+  filter:
+    drop-shadow(0 0 6px rgba(200,235,255,.6))
+    drop-shadow(0 0 18px rgba(120,180,255,.35));
+
+  opacity:.95;
+  animation: starsTwinkle 7s ease-in-out infinite alternate;
+}
+
+@keyframes starsTwinkle{
+  0%{
+    opacity:.75;
+    filter:
+      drop-shadow(0 0 5px rgba(180,220,255,.55))
+      drop-shadow(0 0 14px rgba(120,180,255,.25));
+  }
+  100%{
+    opacity:1;
+    filter:
+      drop-shadow(0 0 10px rgba(220,245,255,.85))
+      drop-shadow(0 0 30px rgba(140,200,255,.45));
+  }
+}
+
+
+
+
+  /* ONLY visible initially */
+  #sonwars{
+    white-space: nowrap;
+    position:fixed;
+    top:45%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-size:clamp(52px, 10vw, 130px);
+    font-weight:800;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    cursor:pointer;
+    user-select:none;
+    z-index:10;
+    padding:10px 14px;
+    line-height:1;
+
+    /* neon blue glow */
+    color:#7ff6ff;
+    text-shadow:
+      0 0 6px rgba(127,246,255,.85),
+      0 0 16px rgba(0,170,255,.75),
+      0 0 32px rgba(0,120,255,.55),
+      0 -10px 40px rgba(0,120,255,.35);
+    filter: drop-shadow(0 0 10px rgba(0,170,255,.55));
+  }
+
+  @media (max-width: 600px){
+  #sonwars{
+    font-size: clamp(36px, 9vw, 64px);
+    letter-spacing: .08em; /* tighter so it fits */
+  }
+}
+
+
+  /* animated blue “fire” aura */
+  #sonwars::after{
+    content:"";
+    position:absolute;
+    left:-18px; right:-18px;
+    top:-26px; bottom:-26px;
+    z-index:-1;
+    border-radius:18px;
+    background:
+      radial-gradient(closest-side at 20% 90%, rgba(0,190,255,.55), transparent 60%),
+      radial-gradient(closest-side at 45% 95%, rgba(0,120,255,.50), transparent 62%),
+      radial-gradient(closest-side at 70% 88%, rgba(120,245,255,.45), transparent 60%),
+      radial-gradient(closest-side at 55% 10%, rgba(0,120,255,.25), transparent 65%);
+    filter: blur(10px);
+    opacity:.95;
+    mix-blend-mode: screen;
+    animation: flame 1.2s infinite ease-in-out;
+  }
+
+  @keyframes flame{
+    0%   { transform: translateY(0) scale(1); opacity:.85; }
+    35%  { transform: translateY(-3px) scale(1.01); opacity:1; }
+    70%  { transform: translateY(-1px) scale(0.99); opacity:.9; }
+    100% { transform: translateY(0) scale(1); opacity:.85; }
+  }
+
+  /* after start: SON WARS moves up as pause/resume button */
+  body.started #sonwars{
+    top:9%;
+    transform:translate(-50%,0);
+    font-size:clamp(24px, 4.5vw, 56px);
+  }
+
+  /* Neon blue emphasis for final message */
+  .neon-final{
+    color:#7ff6ff;
+    text-shadow:
+      0 0 6px rgba(127,246,255,.9),
+      0 0 16px rgba(0,170,255,.8),
+      0 0 32px rgba(0,120,255,.6),
+      0 -6px 28px rgba(0,120,255,.45);
+  }
+
+  /* Crawl hidden until click */
+  #stage{
+    position:fixed;
+    inset:0;
+    display:none;
+    perspective:360px;
+    overflow:hidden;
+    z-index:2;
+  }
+  body.started #stage{ display:block; }
+
+  .crawlWrap{
+    position:absolute;
+    left:50%;
+    bottom:0;
+    transform:translateX(-50%) rotateX(22deg);
+    transform-origin:50% 100%;
+    width:min(900px, 86vw);
+    height:100dvh;
+    overflow:hidden;
+    text-shadow:0 0 10px rgba(254,218,74,.14);
+  }
+
+  #crawl{
+    font-size:clamp(18px, 2.6vw, 34px);
+    line-height:1.35;
+    font-weight:700;
+    text-align:justify;
+    transform: translateY(0px); /* set by JS */
+    will-change: transform;
+  }
+  #crawl p{ margin:0 0 28px; }
+
+  /* Controls hidden until start */
+  #controls{
+    position:fixed;
+    left:50%;
+    bottom:16px;
+    transform:translateX(-50%);
+    display:none;
+    gap:10px;
+    align-items:center;
+    z-index:20;
+    background:rgba(0,0,0,.55);
+    border:1px solid rgba(254,218,74,.3);
+    border-radius:12px;
+    padding:10px 12px;
+    backdrop-filter: blur(6px);
+  }
+  body.started #controls{ display:flex; }
+
+  #playPauseBtn{
+    background:transparent;
+    border:1px solid rgba(254,218,74,.55);
+    color:var(--sw-yellow);
+    padding:8px 12px;
+    border-radius:10px;
+    font-weight:800;
+    cursor:pointer;
+    letter-spacing:.06em;
+  }
+
+  .time{
+    font-size:12px;
+    letter-spacing:.06em;
+    white-space:nowrap;
+    opacity:.95;
+    user-select:none;
+  }
+
+  #bar{
+    width:min(360px, 46vw);
+    height:10px;
+    border:1px solid rgba(254,218,74,.55);
+    border-radius:999px;
+    overflow:hidden;
+    cursor:pointer;
+  }
+  #fill{ height:100%; width:0%; background:var(--sw-yellow); }
+</style>
+</head>
+
+<body>
+  <div class="stars"></div>
+
+  <div id="sonwars" aria-label="Start / Pause / Resume">SON WARS</div>
+
+  <div id="stage">
+    <div class="crawlWrap">
+      <div id="crawl">
+        <p>And there appeared a great wonder in heaven; a woman clothed with the sun, and the moon under her feet, and upon her head a crown of twelve stars:</p>
+        <p>And she being with child cried, travailing in birth, and pained to be delivered.</p>
+        <p>And there appeared another wonder in heaven; and behold a great red dragon, having seven heads and ten horns, and seven crowns upon his heads.</p>
+        <p>And his tail drew the third part of the stars of heaven, and did cast them to the earth: and the dragon stood before the woman which was ready to be delivered, for to devour her child as soon as it was born.</p>
+        <p>And she brought forth a man child, who was to rule all nations with a rod of iron: and her child was caught up unto God, and to his throne.</p>
+        <p>And the woman fled into the wilderness, where she hath a place prepared of God, that they should feed her there a thousand two hundred and threescore days.</p>
+
+        <p>And there was war in heaven: Michael and his angels fought against the dragon; and the dragon fought and his angels,</p>
+        <p>And prevailed not; neither was their place found any more in heaven.</p>
+        <p>And the great dragon was cast out, that old serpent, called the Devil, and Satan, which deceiveth the whole world: he was cast out into the earth, and his angels were cast out with him.</p>
+
+        <p>And I heard a loud voice saying in heaven, Now is come salvation, and strength, and the kingdom of our God, and the power of his Christ: for the accuser of our brethren is cast down, which accused them before our God day and night.</p>
+        <p>And they overcame him by the blood of the Lamb, and by the word of their testimony; and they loved not their lives unto the death.</p>
+        <p>Therefore rejoice, ye heavens, and ye that dwell in them. Woe to the inhabiters of the earth and of the sea! for the devil is come down unto you, having great wrath, because he knoweth that he hath but a short time.</p>
+        <p>And when the dragon saw that he was cast unto the earth, he persecuted the woman which brought forth the man child.</p>
+        <p>And to the woman were given two wings of a great eagle, that she might fly into the wilderness, into her place, where she is nourished for a time, and times, and half a time, from the face of the serpent.</p>
+        <p>And the serpent cast out of his mouth water as a flood after the woman, that he might cause her to be carried away of the flood.</p>
+        <p>And the earth helped the woman, and the earth opened her mouth, and swallowed up the flood which the dragon cast out of his mouth.</p>
+        <p>And the dragon was wroth with the woman, and went to make war with the remnant of her seed, which keep the commandments of God, and have the testimony of Jesus Christ.</p>
+
+        <p id="lastLine" class="neon-final" style="text-align:center; letter-spacing:.12em; text-transform:uppercase;">
+          WHAT DOES THIS ALL MEAN...BECAUSE OF JESUS EVIL NEVER WINS!!
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div id="controls">
+    <button id="playPauseBtn" type="button">Pause</button>
+    <span class="time" id="tNow">0:00</span>
+    <div id="bar" title="Click to seek"><div id="fill"></div></div>
+    <span class="time" id="tDur">2:16</span>
+  </div>
+
+  <audio id="music" preload="metadata">
+    <source src="starwars.mp3" type="audio/mpeg">
+  </audio>
+
+<script>
+  const body = document.body;
+  const sonwars = document.getElementById("sonwars");
+  const music = document.getElementById("music");
+  const crawl = document.getElementById("crawl");
+  const lastLine = document.getElementById("lastLine");
+
+  const playPauseBtn = document.getElementById("playPauseBtn");
+  const bar = document.getElementById("bar");
+  const fill = document.getElementById("fill");
+  const tNow = document.getElementById("tNow");
+  const tDur = document.getElementById("tDur");
+
+  // Hard stop / sync target: 2:16
+  const END_AT_SECONDS = 136;
+
+  let started = false;
+  let paused = false;
+  let raf = null;
+
+  // Crawl mapping:
+  let startY = 0; // below bottom
+  let endY = 0;   // last line stays visible at end
+
+  function fmt(sec){
+    sec = Math.max(0, sec || 0);
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return m + ":" + String(s).padStart(2, "0");
+  }
+
+  function computeBounds(){
+    startY = window.innerHeight + 40;
+
+    // ✅ Lock the BOTTOM of the last line to a target point on screen at the end.
+    // This prevents it from scrolling past.
+    const lastBottomInsideCrawl = lastLine.offsetTop + lastLine.offsetHeight;
+
+    // Where do you want the last line to sit at the end?
+    // 0.75 = near lower-middle; change to 0.70 (higher) or 0.80 (lower) if desired.
+    const targetBottomOnScreen = Math.floor(window.innerHeight * 0.75);
+
+    endY = targetBottomOnScreen - lastBottomInsideCrawl;
+
+    if (!started){
+      crawl.style.transform = `translateY(${startY}px)`;
+    } else {
+      applyCrawlPosition(true);
+    }
+  }
+
+  function applyCrawlPosition(force){
+    const dur = END_AT_SECONDS;
+    const curRaw = music.currentTime || 0;
+    const cur = Math.min(curRaw, END_AT_SECONDS);
+    const p = Math.max(0, Math.min(1, cur / dur));
+
+    // Linear mapping from start to end
+    const y = startY + (endY - startY) * p;
+    crawl.style.transform = `translateY(${y}px)`;
+
+    // Stop the song at exactly 2:16 and freeze on the last line position
+    if (curRaw >= END_AT_SECONDS){
+      music.currentTime = END_AT_SECONDS;
+      if (!paused) pauseAll(true);
+    }
+  }
+
+  function updatePlayPauseLabel(){
+    playPauseBtn.textContent = paused ? "Play" : "Pause";
+  }
+
+  function updateUI(){
+    const cur = Math.min(music.currentTime || 0, END_AT_SECONDS);
+    const dur = END_AT_SECONDS;
+
+    tNow.textContent = fmt(cur);
+    tDur.textContent = fmt(dur);
+    fill.style.width = (dur ? (cur / dur) * 100 : 0) + "%";
+
+    if (started && !paused) applyCrawlPosition(false);
+
+    raf = requestAnimationFrame(updateUI);
+  }
+
+  function startAll(){
+    started = true;
+    paused = false;
+
+    body.classList.add("started");
+    body.classList.remove("paused");
+
+    computeBounds();
+
+    music.play().catch(()=>{});
+    updatePlayPauseLabel();
+
+    if (!raf) raf = requestAnimationFrame(updateUI);
+  }
+
+  function pauseAll(silent){
+    paused = true;
+    body.classList.add("paused");
+    music.pause();
+    updatePlayPauseLabel();
+  }
+
+  function resumeAll(){
+    // If you're at the end, restart from beginning when pressing Play
+    if ((music.currentTime || 0) >= END_AT_SECONDS){
+      music.currentTime = 0;
+      applyCrawlPosition(true);
+    }
+    paused = false;
+    body.classList.remove("paused");
+    music.play().catch(()=>{});
+    updatePlayPauseLabel();
+  }
+
+  function toggleAll(){
+    if (!started) return startAll();
+    if (paused) return resumeAll();
+    return pauseAll(false);
+  }
+
+  sonwars.addEventListener("click", toggleAll);
+  playPauseBtn.addEventListener("click", toggleAll);
+
+  bar.addEventListener("click", (e) => {
+    const rect = bar.getBoundingClientRect();
+    const pct = (e.clientX - rect.left) / rect.width;
+
+    const newTime = Math.max(0, Math.min(1, pct)) * END_AT_SECONDS;
+    music.currentTime = newTime;
+
+    applyCrawlPosition(true);
+  });
+
+  // Helps on mobile Safari (sometimes RAF throttles)
+  music.addEventListener("timeupdate", () => {
+    if (started) applyCrawlPosition(false);
+  });
+
+  window.addEventListener("resize", () => computeBounds());
+
+  // Initial park + duration display
+  tDur.textContent = fmt(END_AT_SECONDS);
+  computeBounds();
+</script>
+
+</body>
+</html>
